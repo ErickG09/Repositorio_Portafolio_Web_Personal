@@ -53,7 +53,8 @@ export default function Navbar() {
     for (const section of sections) {
       const rect = section.getBoundingClientRect();
       const topDistance = Math.abs(rect.top - activeLine);
-      const containsActiveLine = rect.top <= activeLine && rect.bottom >= activeLine;
+      const containsActiveLine =
+        rect.top <= activeLine && rect.bottom >= activeLine;
 
       if (containsActiveLine) {
         return `#${section.id}`;
@@ -228,6 +229,7 @@ export default function Navbar() {
                 onClick={() => setOpen((prev) => !prev)}
                 className={[
                   "inline-flex h-11 w-11 items-center justify-center rounded-2xl border text-slate-900 transition-all duration-300",
+                  "[&>svg]:stroke-current",
                   scrolled
                     ? "border-slate-200/90 bg-white/94 shadow-[0_10px_24px_rgba(15,23,42,0.06)]"
                     : "border-white/80 bg-white/82 shadow-[0_8px_22px_rgba(15,23,42,0.05)]",
@@ -250,7 +252,7 @@ export default function Navbar() {
             >
               <span className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 text-sm font-black tracking-[-0.04em] text-slate-950 shadow-[0_10px_26px_rgba(15,23,42,0.06)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_16px_32px_rgba(15,23,42,0.08)]">
                 <span className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.14),transparent_48%)]" />
-                <span className="relative">EG</span>
+                <span className="relative text-slate-950">EG</span>
               </span>
 
               <div className="min-w-0">
@@ -280,12 +282,14 @@ export default function Navbar() {
                     className={[
                       "relative rounded-full px-4 py-2.5 text-[0.92rem] font-semibold tracking-[-0.01em] transition-all duration-300",
                       isActive
-                        ? "bg-slate-950 text-white shadow-[0_12px_24px_rgba(15,23,42,0.16)]"
+                        ? "bg-slate-950 !text-white shadow-[0_12px_24px_rgba(15,23,42,0.16)] [&_*]:!text-white [&>svg]:!stroke-white [&>svg]:!fill-white"
                         : "text-slate-600 hover:bg-white hover:text-slate-950",
                     ].join(" ")}
                     aria-current={isActive ? "page" : undefined}
                   >
-                    {item.label}
+                    <span className={isActive ? "!text-white" : ""}>
+                      {item.label}
+                    </span>
                   </a>
                 );
               })}
@@ -302,9 +306,9 @@ export default function Navbar() {
                 }}
                 className="inline-flex items-center gap-2 rounded-full border border-slate-200/85 bg-white/90 px-4 py-3 text-sm font-semibold text-slate-800 shadow-[0_10px_24px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:text-slate-950"
               >
-                <Mail size={16} />
+                <Mail size={16} className="stroke-current" />
                 <span>Hablemos</span>
-                <ArrowUpRight size={15} />
+                <ArrowUpRight size={15} className="stroke-current" />
               </a>
             </div>
 
@@ -349,7 +353,7 @@ export default function Navbar() {
             >
               <span className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-sm font-black tracking-[-0.04em] text-slate-950 shadow-[0_10px_22px_rgba(15,23,42,0.06)]">
                 <span className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.14),transparent_48%)]" />
-                <span className="relative">EG</span>
+                <span className="relative text-slate-950">EG</span>
               </span>
 
               <div className="min-w-0">
@@ -368,7 +372,7 @@ export default function Navbar() {
               onClick={closeMenu}
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-[0_8px_18px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-0.5"
             >
-              <X size={18} />
+              <X size={18} className="stroke-current" />
             </button>
           </div>
 
@@ -391,18 +395,21 @@ export default function Navbar() {
                   className={[
                     "group flex items-center justify-between rounded-[1.15rem] border px-4 py-3.5 text-sm font-semibold tracking-[-0.01em] transition-all duration-200",
                     isActive
-                      ? "border-slate-950 bg-slate-950 text-white shadow-[0_12px_24px_rgba(15,23,42,0.16)]"
+                      ? "border-slate-950 bg-slate-950 !text-white shadow-[0_12px_24px_rgba(15,23,42,0.16)] [&_*]:!text-white [&>svg]:!stroke-white [&>svg]:!fill-white"
                       : "border-transparent bg-transparent text-slate-700 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-950",
                   ].join(" ")}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  <span>{item.label}</span>
+                  <span className={isActive ? "!text-white" : ""}>
+                    {item.label}
+                  </span>
+
                   <ArrowUpRight
                     size={16}
                     className={
                       isActive
-                        ? "opacity-100"
-                        : "opacity-40 transition-opacity group-hover:opacity-70"
+                        ? "!stroke-white !text-white opacity-100"
+                        : "stroke-current opacity-40 transition-opacity group-hover:opacity-70"
                     }
                   />
                 </a>
@@ -446,10 +453,10 @@ export default function Navbar() {
                     setOpen(false);
                   }
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_26px_rgba(15,23,42,0.16)] transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold !text-white shadow-[0_14px_26px_rgba(15,23,42,0.16)] transition-all duration-300 hover:-translate-y-0.5 [&_*]:!text-white [&>svg]:!stroke-white [&>svg]:!fill-white"
               >
-                Ir a contacto
-                <ArrowUpRight size={16} />
+                <span className="!text-white">Ir a contacto</span>
+                <ArrowUpRight size={16} className="!stroke-white !text-white" />
               </a>
             </div>
           </div>

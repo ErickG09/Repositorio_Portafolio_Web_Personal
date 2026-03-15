@@ -37,12 +37,21 @@ export const metadata: Metadata = {
       "Portafolio profesional de Erick Guevara Morales, desarrollador de software enfocado en aplicaciones web, sistemas internos, integraciones y soluciones orientadas a procesos de negocio.",
     type: "website",
     locale: "es_MX",
+    images: [
+      {
+        url: "/Logo_EG.png",
+        width: 512,
+        height: 512,
+        alt: "Logo de Erick Guevara Morales",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Erick Guevara Morales | Portafolio",
     description:
       "Portafolio profesional de Erick Guevara Morales, desarrollador de software enfocado en aplicaciones web, sistemas internos, integraciones y soluciones orientadas a procesos de negocio.",
+    images: ["/Logo_EG.png"],
   },
 };
 

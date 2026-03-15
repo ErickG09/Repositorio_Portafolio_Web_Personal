@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="anchor-offset relative isolate min-h-screen overflow-hidden"
+      className="anchor-offset relative isolate overflow-x-clip"
     >
       {/* Fondo */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
@@ -46,26 +46,32 @@ export default function Hero() {
         <div className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.9),transparent)]" />
       </div>
 
-      <div className="container-site relative flex min-h-screen items-center pt-[112px] pb-12 sm:pt-[124px] sm:pb-16">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_420px] lg:gap-12">
+      <div className="container-site relative pt-[112px] pb-16 sm:pt-[124px] sm:pb-20 lg:pt-[136px] lg:pb-24">
+        <div className="mx-auto grid w-full max-w-7xl items-start gap-10 lg:min-h-[calc(100vh-136px)] lg:grid-cols-[minmax(0,1.1fr)_420px] lg:gap-12">
           {/* Columna principal */}
-          <div className="max-w-4xl">
+          <div className="max-w-4xl self-start pt-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/82 px-4 py-2 text-[0.72rem] font-extrabold uppercase tracking-[0.22em] text-slate-700 shadow-[0_10px_28px_rgba(15,23,42,0.05)] backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-blue-700 shadow-[0_0_0_6px_rgba(37,99,235,0.10)]" />
               Portafolio profesional
             </div>
 
-            <div className="mt-6 space-y-5">
+            <div className="mt-6 space-y-6">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
                 {personalInfo.rol}
               </p>
 
-              <h1 className="max-w-[12ch] font-[var(--font-manrope)] text-[3rem] font-extrabold leading-[0.9] tracking-[-0.085em] text-slate-950 sm:text-[4.15rem] md:text-[5.1rem] lg:text-[6rem]">
-                Software con enfoque
-                <span className="block text-gradient-accent">
-                  profesional y de negocio
-                </span>
-              </h1>
+              <div className="overflow-visible pb-3 sm:pb-4">
+                <h1 className="max-w-[13ch] overflow-visible font-[var(--font-manrope)] text-[2.55rem] font-extrabold leading-[1.04] tracking-[-0.045em] text-slate-950 sm:text-[3.45rem] md:text-[4rem] lg:text-[4.45rem] xl:text-[4.9rem]">
+                  <span className="block">Software con</span>
+                  <span className="block">enfoque</span>
+                  <span className="block pb-[0.1em] text-gradient-accent">
+                    profesional y de
+                  </span>
+                  <span className="block pb-[0.12em] text-gradient-accent">
+                    negocio
+                  </span>
+                </h1>
+              </div>
 
               <p className="max-w-3xl text-[1.05rem] leading-8 text-slate-600 sm:text-[1.12rem] sm:leading-9">
                 {personalInfo.tagline}
@@ -79,18 +85,18 @@ export default function Hero() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="#proyectos"
-                className="inline-flex min-w-[190px] items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(15,23,42,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-900"
+                className="inline-flex min-w-[190px] items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-semibold !text-white shadow-[0_18px_40px_rgba(15,23,42,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-900 [&_*]:!text-white [&>svg]:!stroke-white [&>svg]:!fill-white"
               >
-                Ver proyectos destacados
-                <ArrowRight size={16} />
+                <span className="!text-white">Ver proyectos destacados</span>
+                <ArrowRight size={16} className="!text-white !stroke-white" />
               </a>
 
               <a
                 href="#contacto"
                 className="inline-flex min-w-[190px] items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-[0_12px_30px_rgba(15,23,42,0.06)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-white"
               >
-                Contacto
-                <ArrowDownRight size={16} />
+                <span>Contacto</span>
+                <ArrowDownRight size={16} className="stroke-current" />
               </a>
             </div>
 
@@ -121,7 +127,7 @@ export default function Hero() {
           </div>
 
           {/* Columna lateral */}
-          <div className="relative lg:ml-auto">
+          <div className="relative lg:ml-auto lg:self-center">
             <div className="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.10),transparent_38%)]" />
 
             <div className="relative overflow-hidden rounded-[2rem] border border-slate-200/90 bg-[linear-gradient(180deg,rgba(255,255,255,0.86),rgba(255,255,255,0.74))] p-5 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur-2xl sm:p-6">
